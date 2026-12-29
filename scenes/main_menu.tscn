@@ -1,0 +1,40 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_menu.gd" id="s"]
+
+
+[node name="MainMenu" type="Control" node_paths=PackedStringArray("cozy_button", "adventure_button", "settings_button")]
+script = ExtResource("s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+cozy_button = NodePath("Center/Box/Cozy")
+adventure_button = NodePath("Center/Box/Adventure")
+settings_button = NodePath("Center/Box/Settings")
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+color = Color(0.08,0.1,0.2,0.92)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 0)
+theme_override_constants/separation = 12
+[node name="Title" type="Label" parent="Center/Box"]
+layout_mode = 2
+text = "LANTERN ROLL"
+[node name="Cozy" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Cozy (endless)"
+[node name="Adventure" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Adventure"
+[node name="Settings" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Settings"

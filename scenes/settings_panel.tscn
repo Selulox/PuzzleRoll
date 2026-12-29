@@ -1,0 +1,52 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_panel.gd" id="s"]
+[ext_resource type="Resource" path="res://settings.tres" id="cfg"]
+
+
+[node name="SettingsPanel" type="Control" node_paths=PackedStringArray("color_button", "view_option", "shadows_check", "fullscreen_check", "back_button")]
+script = ExtResource("s")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color_button = NodePath("Center/Box/Color")
+view_option = NodePath("Center/Box/View")
+shadows_check = NodePath("Center/Box/Shadows")
+fullscreen_check = NodePath("Center/Box/Fullscreen")
+back_button = NodePath("Center/Box/Back")
+settings = ExtResource("cfg")
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+color = Color(0.08,0.1,0.2,0.92)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(340, 0)
+theme_override_constants/separation = 12
+[node name="Title" type="Label" parent="Center/Box"]
+layout_mode = 2
+text = "Settings"
+[node name="ColorLabel" type="Label" parent="Center/Box"]
+layout_mode = 2
+text = "Ball color"
+[node name="Color" type="ColorPickerButton" parent="Center/Box"]
+layout_mode = 2
+text = "Pick"
+[node name="View" type="OptionButton" parent="Center/Box"]
+layout_mode = 2
+[node name="Shadows" type="CheckButton" parent="Center/Box"]
+layout_mode = 2
+text = "Shadows"
+[node name="Fullscreen" type="CheckButton" parent="Center/Box"]
+layout_mode = 2
+text = "Fullscreen"
+[node name="Back" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Back"

@@ -1,0 +1,23 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="v"]
+[ext_resource type="Script" path="res://scripts/hud.gd" id="s"]
+
+
+[sub_resource type="ShaderMaterial" id="vm"]
+shader = ExtResource("v")
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("label")]
+script = ExtResource("s")
+label = NodePath("Label")
+[node name="Vignette" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+material = SubResource("vm")
+
+[node name="Label" type="Label" parent="."]
+offset_left = 24.0
+offset_top = 16.0
+theme_override_font_sizes/font_size = 22

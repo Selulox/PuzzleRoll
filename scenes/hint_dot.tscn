@@ -1,0 +1,15 @@
+[gd_scene format=3]
+
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(1,0.95,0.7,1)
+emission_enabled = true
+emission = Color(1,0.95,0.7,1)
+
+[sub_resource type="SphereMesh" id="mesh"]
+material = SubResource("mat")
+radius = 0.08
+height = 0.16
+
+[node name="HintDot" type="MeshInstance3D"]
+mesh = SubResource("mesh")

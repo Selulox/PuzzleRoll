@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/floor.gdshader" id="sh"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("sh")
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+size = Vector3(1, 0.1, 1)
+
+[node name="Floor" type="MeshInstance3D"]
+mesh = SubResource("mesh")

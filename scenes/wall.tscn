@@ -1,0 +1,14 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/wall.gd" id="s"]
+
+[sub_resource type="StandardMaterial3D" id="mat"]
+albedo_color = Color(0.4,0.7,0.65,1)
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+size = Vector3(1, 0.7, 1)
+
+[node name="Wall" type="MeshInstance3D"]
+script = ExtResource("s")
+mesh = SubResource("mesh")

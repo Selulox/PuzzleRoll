@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/glow.gdshader" id="sh"]
+[ext_resource type="Script" path="res://scripts/seal.gd" id="s"]
+
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("sh")
+shader_parameter/base_color = Color(0.4,0.95,1,1)
+
+[sub_resource type="BoxMesh" id="mesh"]
+material = SubResource("mat")
+size = Vector3(0.3, 0.3, 0.3)
+
+[node name="Seal" type="MeshInstance3D"]
+script = ExtResource("s")
+mesh = SubResource("mesh")

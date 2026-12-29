@@ -1,0 +1,16 @@
+[gd_scene format=3]
+
+[ext_resource type="Shader" path="res://shaders/wall.gdshader" id="sh"]
+[ext_resource type="Script" path="res://scripts/maze.gd" id="s"]
+[ext_resource type="PackedScene" path="res://scenes/wall.tscn" id="w"]
+[ext_resource type="PackedScene" path="res://scenes/floor.tscn" id="f"]
+
+
+[sub_resource type="ShaderMaterial" id="wm"]
+shader = ExtResource("sh")
+
+[node name="Maze" type="Node3D"]
+script = ExtResource("s")
+wall_scene = ExtResource("w")
+floor_scene = ExtResource("f")
+wall_material = SubResource("wm")
