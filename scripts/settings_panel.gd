@@ -1,7 +1,7 @@
 extends Control
-
 @export var settings: GameSettings
-@export var color_button: ColorPickerButton
+@export var music_slider: HSlider
+@export var effects_slider: HSlider
 @export var view_option: OptionButton
 @export var shadows_check: CheckButton
 @export var fullscreen_check: CheckButton
@@ -11,7 +11,8 @@ signal closed
 func _ready() -> void:
 	for n in ["Isometric", "Follow", "Top-down"]:
 		view_option.add_item(n)
-	color_button.color_changed.connect(func(c): _change("ball_color", c))
+	music_slider.value_changed.connect(func(v): _change("music_volume", v))
+	effects_slider.value_changed.connect(func(v): _change("effects_volume", v))
 	view_option.item_selected.connect(func(i): _change("camera_view", i))
 	shadows_check.toggled.connect(func(on): _change("shadows", on))
 	fullscreen_check.toggled.connect(func(on): _change("fullscreen", on))
@@ -20,7 +21,8 @@ func _ready() -> void:
 		closed.emit())
 
 func open_panel() -> void:
-	color_button.color = settings.ball_color
+	music_slider.set_value_no_signal(settings.music_volume)
+	effects_slider.set_value_no_signal(settings.effects_volume)
 	view_option.select(settings.camera_view)
 	shadows_check.set_pressed_no_signal(settings.shadows)
 	fullscreen_check.set_pressed_no_signal(settings.fullscreen)

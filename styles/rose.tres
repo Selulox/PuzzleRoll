@@ -1,0 +1,13 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://scripts/ball_style.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+title = "Rose"
+price = 0
+color = Color(1,0.48,0.56,1)
+ring_color = Color(1,1,1,1)
+metallic = 0
+roughness = 0.6
+glow = 0

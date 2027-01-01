@@ -1,5 +1,4 @@
 extends Node
-
 @export var deadzone := 0.25
 
 func _ready() -> void:

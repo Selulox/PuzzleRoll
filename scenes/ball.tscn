@@ -1,5 +1,6 @@
 [gd_scene format=3]
 
+[ext_resource type="Material" path="res://outline.tres" id="ol"]
 [ext_resource type="Script" path="res://scripts/ball.gd" id="s"]
 
 [sub_resource type="SphereMesh" id="ball"]
@@ -18,10 +19,12 @@ height = 0.96
 transparency = 1
 albedo_color = Color(0.5,0.9,1,0.35)
 
-[node name="Ball" type="Node3D" node_paths=PackedStringArray("visual", "bubble")]
+[node name="Ball" type="Node3D" node_paths=PackedStringArray("visual", "bubble", "ring")]
 script = ExtResource("s")
+outline = ExtResource("ol")
 visual = NodePath("Visual")
 bubble = NodePath("Bubble")
+ring = NodePath("Visual/Ring")
 [node name="Visual" type="MeshInstance3D" parent="."]
 mesh = SubResource("ball")
 [node name="Ring" type="MeshInstance3D" parent="Visual"]

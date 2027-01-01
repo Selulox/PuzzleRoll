@@ -1,23 +1,78 @@
 [gd_scene format=3]
 
-[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="v"]
 [ext_resource type="Script" path="res://scripts/hud.gd" id="s"]
+[ext_resource type="Shader" path="res://shaders/vignette.gdshader" id="v"]
 
+[ext_resource type="Resource" path="res://settings.tres" id="cfg"]
 
 [sub_resource type="ShaderMaterial" id="vm"]
 shader = ExtResource("v")
 
-[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("label")]
+[sub_resource type="StyleBoxFlat" id="PanelStyle"]
+bg_color = Color(0.13,0.09,0.2,0.88)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(1,0.78,0.45,0.9)
+corner_radius_top_left = 16
+corner_radius_top_right = 16
+corner_radius_bottom_right = 16
+corner_radius_bottom_left = 16
+
+[node name="HUD" type="CanvasLayer" node_paths=PackedStringArray("panel", "title_label", "seals_label", "shield_label", "shield_bar", "help_label", "timer_label")]
 script = ExtResource("s")
-label = NodePath("Label")
+settings = ExtResource("cfg")
+panel = NodePath("Panel")
+title_label = NodePath("Panel/Margin/Box/Title")
+seals_label = NodePath("Panel/Margin/Box/Seals")
+shield_label = NodePath("Panel/Margin/Box/ShieldText")
+shield_bar = NodePath("Panel/Margin/Box/ShieldBar")
+help_label = NodePath("Help")
+timer_label = NodePath("Panel/Margin/Box/Timer")
+
 [node name="Vignette" type="ColorRect" parent="."]
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 mouse_filter = 2
 material = SubResource("vm")
+[node name="Panel" type="PanelContainer" parent="."]
+offset_left = 20.0
+offset_top = 20.0
+custom_minimum_size = Vector2(260, 0)
+theme_override_styles/panel = SubResource("PanelStyle")
+[node name="Margin" type="MarginContainer" parent="Panel"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
 
-[node name="Label" type="Label" parent="."]
-offset_left = 24.0
-offset_top = 16.0
+[node name="Box" type="VBoxContainer" parent="Panel/Margin"]
+layout_mode = 2
+[node name="Title" type="Label" parent="Panel/Margin/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 26
+[node name="Seals" type="Label" parent="Panel/Margin/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+[node name="ShieldText" type="Label" parent="Panel/Margin/Box"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+[node name="ShieldBar" type="ProgressBar" parent="Panel/Margin/Box"]
+layout_mode = 2
+custom_minimum_size = Vector2(0, 10)
+max_value = 1.0
+step = 0.01
+show_percentage = false
+[node name="Timer" type="Label" parent="Panel/Margin/Box"]
+layout_mode = 2
 theme_override_font_sizes/font_size = 22
+
+[node name="Help" type="Label" parent="."]
+anchor_top = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = -40.0
+text = "H: hint   C: camera   Esc: menu"

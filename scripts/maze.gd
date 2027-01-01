@@ -1,5 +1,4 @@
 class_name Maze extends Node3D
-
 @export var wall_scene: PackedScene
 @export var floor_scene: PackedScene
 @export var wall_material: ShaderMaterial

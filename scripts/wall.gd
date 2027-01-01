@@ -1,5 +1,4 @@
 extends MeshInstance3D
-
 @export var height := 0.35
 
 func place(tile: Vector2i, material: Material) -> void:

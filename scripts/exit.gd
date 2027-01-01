@@ -1,5 +1,4 @@
 extends MeshInstance3D
-
 @export var pulse := 0.1
 
 func _process(_delta: float) -> void:

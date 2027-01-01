@@ -1,8 +1,12 @@
 extends MeshInstance3D
+@export var outlined := true
+@export var outline: Material
+
+func _ready() -> void:
+	material_overlay = outline if outlined else null
 
 @export var speed := 1.4
 @export var hit_radius := 0.55
-
 var from := Vector2i.ZERO
 var to := Vector2i.ZERO
 var progress := 1.0

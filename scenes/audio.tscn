@@ -1,0 +1,86 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/audio_manager.gd" id="s"]
+[ext_resource type="AudioStream" path="res://audio/click.wav" id="click"]
+[ext_resource type="AudioStream" path="res://audio/focus.wav" id="focus"]
+[ext_resource type="AudioStream" path="res://audio/hit.wav" id="hit"]
+[ext_resource type="AudioStream" path="res://audio/orb.wav" id="orb"]
+[ext_resource type="AudioStream" path="res://audio/win.wav" id="win"]
+[ext_resource type="AudioStream" path="res://audio/shield.wav" id="shield"]
+[ext_resource type="AudioStream" path="res://audio/ready.wav" id="ready"]
+[ext_resource type="AudioStream" path="res://audio/hint.wav" id="hint"]
+[ext_resource type="AudioStream" path="res://audio/camera.wav" id="camera"]
+[ext_resource type="AudioStream" path="res://audio/bump.wav" id="bump"]
+[ext_resource type="AudioStream" path="res://audio/trap.wav" id="trap"]
+[ext_resource type="AudioStream" path="res://audio/unlock.wav" id="unlock"]
+[ext_resource type="AudioStream" path="res://audio/buy.wav" id="buy"]
+[ext_resource type="AudioStream" path="res://audio/denied.wav" id="denied"]
+[ext_resource type="AudioStream" path="res://audio/roll.wav" id="roll"]
+[ext_resource type="AudioStream" path="res://audio/music.wav" id="music"]
+
+[node name="Audio" type="Node"]
+script = ExtResource("s")
+
+[node name="click" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("click")
+max_polyphony = 3
+
+[node name="focus" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("focus")
+max_polyphony = 3
+
+[node name="hit" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hit")
+max_polyphony = 3
+
+[node name="orb" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("orb")
+max_polyphony = 3
+
+[node name="win" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("win")
+max_polyphony = 3
+
+[node name="shield" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("shield")
+max_polyphony = 3
+
+[node name="ready" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("ready")
+max_polyphony = 3
+
+[node name="hint" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("hint")
+max_polyphony = 3
+
+[node name="camera" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("camera")
+max_polyphony = 3
+
+[node name="bump" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("bump")
+max_polyphony = 3
+
+[node name="trap" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("trap")
+max_polyphony = 3
+
+[node name="unlock" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("unlock")
+max_polyphony = 3
+
+[node name="buy" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("buy")
+max_polyphony = 3
+
+[node name="denied" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("denied")
+max_polyphony = 3
+
+[node name="roll" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("roll")
+max_polyphony = 3
+
+[node name="music" type="AudioStreamPlayer" parent="."]
+stream = ExtResource("music")
+

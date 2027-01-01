@@ -1,0 +1,20 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/effects.gd" id="s"]
+[ext_resource type="Shader" path="res://shaders/flash.gdshader" id="f"]
+
+
+[sub_resource type="ShaderMaterial" id="fm"]
+shader = ExtResource("f")
+
+[node name="Effects" type="CanvasLayer" node_paths=PackedStringArray("flash")]
+script = ExtResource("s")
+flash = NodePath("Flash")
+
+[node name="Flash" type="ColorRect" parent="."]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+mouse_filter = 2
+modulate = Color(1,1,1,0)
+material = SubResource("fm")

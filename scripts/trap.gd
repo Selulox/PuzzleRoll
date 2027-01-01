@@ -1,5 +1,4 @@
 extends MeshInstance3D
-
 @export var safe_time := 2.0
 @export var armed_time := 2.0
 var clock := 0.0

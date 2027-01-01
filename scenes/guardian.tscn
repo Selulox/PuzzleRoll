@@ -1,17 +1,20 @@
-[gd_scene format=3 uid="uid://bbs16qde2eyx1"]
+[gd_scene format=3]
 
-[ext_resource type="Script" uid="uid://clrufrl1n2i77" path="res://scripts/guardian.gd" id="s"]
+[ext_resource type="Material" path="res://outline.tres" id="ol"]
+[ext_resource type="Shader" path="res://shaders/glow.gdshader" id="sh"]
+[ext_resource type="Script" path="res://scripts/guardian.gd" id="s"]
 
-[sub_resource type="StandardMaterial3D" id="mat"]
-albedo_color = Color(1, 0.3712556, 0.3632287, 1)
-emission_enabled = true
-emission = Color(1, 0.28212157, 0.26777637, 1)
+[sub_resource type="ShaderMaterial" id="mat"]
+shader = ExtResource("sh")
+shader_parameter/base_color = Color(0.69,0.27,1,1)
 
 [sub_resource type="SphereMesh" id="mesh"]
 material = SubResource("mat")
 radius = 0.33
 height = 0.66
 
-[node name="Guardian" type="MeshInstance3D" unique_id=2084164937]
-mesh = SubResource("mesh")
+[node name="Guardian" type="MeshInstance3D"]
 script = ExtResource("s")
+outline = ExtResource("ol")
+outlined = false
+mesh = SubResource("mesh")

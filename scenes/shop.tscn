@@ -1,0 +1,54 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/shop.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/ball_style.gd" id="bs"]
+[ext_resource type="Resource" path="res://settings.tres" id="cfg"]
+[ext_resource type="Resource" path="res://styles/rose.tres" id="rose"]
+[ext_resource type="Resource" path="res://styles/mint.tres" id="mint"]
+[ext_resource type="Resource" path="res://styles/ocean.tres" id="ocean"]
+[ext_resource type="Resource" path="res://styles/ember.tres" id="ember"]
+[ext_resource type="Resource" path="res://styles/gold.tres" id="gold"]
+[ext_resource type="Resource" path="res://styles/night.tres" id="night"]
+
+[node name="Shop" type="Control" node_paths=PackedStringArray("coins_label", "list", "back_button")]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("s")
+settings = ExtResource("cfg")
+styles = Array[ExtResource("bs")]([ExtResource("rose"), ExtResource("mint"), ExtResource("ocean"), ExtResource("ember"), ExtResource("gold"), ExtResource("night")])
+coins_label = NodePath("Center/Box/Coins")
+list = NodePath("Center/Box/List")
+back_button = NodePath("Center/Box/Back")
+
+[node name="Shade" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.09,0.06,0.15,0.94)
+
+[node name="Center" type="CenterContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+
+[node name="Box" type="VBoxContainer" parent="Center"]
+layout_mode = 2
+custom_minimum_size = Vector2(440, 0)
+theme_override_constants/separation = 12
+
+[node name="Coins" type="Label" parent="Center/Box"]
+layout_mode = 2
+horizontal_alignment = 1
+theme_override_font_sizes/font_size = 32
+
+[node name="List" type="VBoxContainer" parent="Center/Box"]
+layout_mode = 2
+
+
+[node name="Back" type="Button" parent="Center/Box"]
+layout_mode = 2
+text = "Back"
+

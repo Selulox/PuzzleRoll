@@ -1,29 +1,35 @@
-[gd_scene format=3 uid="uid://bcr0clnqwfwof"]
+[gd_scene format=3]
 
+[ext_resource type="Script" path="res://scripts/game.gd" id="s"]
+[ext_resource type="Script" path="res://scripts/input_setup.gd" id="in"]
+[ext_resource type="Resource" path="res://settings.tres" id="cfg"]
+[ext_resource type="PackedScene" path="res://scenes/maze.tscn" id="maze"]
 [ext_resource type="PackedScene" path="res://scenes/ball.tscn" id="ball"]
 [ext_resource type="PackedScene" path="res://scenes/camera_rig.tscn" id="camera_rig"]
-[ext_resource type="Resource" path="res://settings.tres" id="cfg"]
-[ext_resource type="PackedScene" path="res://scenes/exit.tscn" id="exit"]
-[ext_resource type="PackedScene" uid="uid://bbs16qde2eyx1" path="res://scenes/guardian.tscn" id="guardian"]
-[ext_resource type="PackedScene" path="res://scenes/hint_dot.tscn" id="hint_dot"]
 [ext_resource type="PackedScene" path="res://scenes/hud.tscn" id="hud"]
-[ext_resource type="Script" uid="uid://bik6n0j1f6rib" path="res://scripts/input_setup.gd" id="in"]
 [ext_resource type="PackedScene" path="res://scenes/main_menu.tscn" id="main_menu"]
-[ext_resource type="PackedScene" path="res://scenes/maze.tscn" id="maze"]
-[ext_resource type="Script" uid="uid://bv00bd7h8e5qo" path="res://scripts/game.gd" id="s"]
-[ext_resource type="PackedScene" path="res://scenes/seal.tscn" id="seal"]
 [ext_resource type="PackedScene" path="res://scenes/settings_panel.tscn" id="settings_panel"]
+[ext_resource type="PackedScene" path="res://scenes/seal.tscn" id="seal"]
+[ext_resource type="PackedScene" path="res://scenes/exit.tscn" id="exit"]
+[ext_resource type="PackedScene" path="res://scenes/guardian.tscn" id="guardian"]
 [ext_resource type="PackedScene" path="res://scenes/trap.tscn" id="trap"]
+[ext_resource type="PackedScene" path="res://scenes/hint_dot.tscn" id="hint_dot"]
+
+[ext_resource type="PackedScene" path="res://scenes/effects.tscn" id="fx"]
+
+[ext_resource type="PackedScene" path="res://scenes/audio.tscn" id="au"]
+[ext_resource type="PackedScene" path="res://scenes/shop.tscn" id="sp"]
 
 [sub_resource type="Environment" id="env"]
 background_mode = 1
-background_color = Color(0.08, 0.1, 0.2, 1)
+background_color = Color(0.08,0.1,0.2,1)
 ambient_light_source = 2
-ambient_light_color = Color(0.53, 0.56, 0.7, 1)
 glow_enabled = true
 glow_intensity = 0.5
+glow_bloom = 0.0
+ambient_light_color = Color(0.53,0.56,0.7,1)
 
-[node name="Main" type="Node3D" unique_id=1778474641 node_paths=PackedStringArray("maze", "ball", "camera_rig", "hud", "menu", "settings_panel", "items", "sun")]
+[node name="Main" type="Node3D" node_paths=PackedStringArray("maze", "ball", "camera_rig", "hud", "menu", "settings_panel", "items", "sun", "effects", "audio", "shop")]
 script = ExtResource("s")
 settings = ExtResource("cfg")
 maze = NodePath("Maze")
@@ -34,36 +40,40 @@ menu = NodePath("UI/MainMenu")
 settings_panel = NodePath("UI/SettingsPanel")
 items = NodePath("Items")
 sun = NodePath("Sun")
+effects = NodePath("Effects")
+audio = NodePath("Audio")
+shop = NodePath("UI/Shop")
 seal_scene = ExtResource("seal")
 exit_scene = ExtResource("exit")
 guardian_scene = ExtResource("guardian")
 trap_scene = ExtResource("trap")
 hint_scene = ExtResource("hint_dot")
-
-[node name="InputSetup" type="Node" parent="." unique_id=830882124]
+[node name="InputSetup" type="Node" parent="."]
 script = ExtResource("in")
-
-[node name="World" type="WorldEnvironment" parent="." unique_id=389756189]
+[node name="World" type="WorldEnvironment" parent="."]
 environment = SubResource("env")
+[node name="Sun" type="DirectionalLight3D" parent="."]
 
-[node name="Sun" type="DirectionalLight3D" parent="." unique_id=2021390594]
+[node name="Maze" parent="." instance=ExtResource("maze")]
 
-[node name="Maze" parent="." unique_id=589059878 instance=ExtResource("maze")]
+[node name="Items" type="Node3D" parent="."]
 
-[node name="Items" type="Node3D" parent="." unique_id=467085138]
+[node name="Ball" parent="." instance=ExtResource("ball")]
 
-[node name="Ball" parent="." unique_id=795859830 instance=ExtResource("ball")]
+[node name="CameraRig" parent="." instance=ExtResource("camera_rig")]
 
-[node name="CameraRig" parent="." unique_id=1646860578 instance=ExtResource("camera_rig")]
+[node name="HUD" parent="." instance=ExtResource("hud")]
 
-[node name="HUD" parent="." unique_id=275652537 instance=ExtResource("hud")]
+[node name="Effects" parent="." instance=ExtResource("fx")]
 
-[node name="UI" type="CanvasLayer" parent="." unique_id=1056309011]
+[node name="Audio" parent="." instance=ExtResource("au")]
+
+[node name="UI" type="CanvasLayer" parent="."]
 layer = 2
+[node name="MainMenu" parent="UI" instance=ExtResource("main_menu")]
 
-[node name="MainMenu" parent="UI" unique_id=1743848269 instance=ExtResource("main_menu")]
-layout_mode = 3
-
-[node name="SettingsPanel" parent="UI" unique_id=1903738827 instance=ExtResource("settings_panel")]
+[node name="SettingsPanel" parent="UI" instance=ExtResource("settings_panel")]
 visible = false
-layout_mode = 3
+
+[node name="Shop" parent="UI" instance=ExtResource("sp")]
+visible = false

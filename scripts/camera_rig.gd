@@ -1,10 +1,19 @@
 class_name CameraRig extends Node3D
-
 @export var camera: Camera3D
 @export var settings: GameSettings
 @export var angles: Array[Vector3] = [Vector3(-50, 45, 0), Vector3(-60, 0, 0), Vector3(-90, 0, 0)]
 @export var zooms: Array[float] = [1.25, 1.0, 1.15]
 @export var follow_distance := 9.0
+@export var shake_fade := 3.0
+var shake_power := 0.0
+
+func shake(power: float) -> void:
+	shake_power = power
+
+func _process(delta: float) -> void:
+	shake_power = move_toward(shake_power, 0.0, shake_fade * delta)
+	camera.h_offset = randf_range(-shake_power, shake_power)
+	camera.v_offset = randf_range(-shake_power, shake_power)
 
 func yaw() -> float:
 	return deg_to_rad(angles[settings.camera_view].y)
